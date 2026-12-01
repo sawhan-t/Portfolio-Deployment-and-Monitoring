@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawhan T (Suii) – DevOps &amp; Cloud Portfolio</title>
+<meta name="description" content="Portfolio of Sawhan T, BCA graduate from Kerala building a career in DevOps and cloud engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#14213d; --muted:#51607a; --line:#cfd8e3;
+  --accent:#2f6bff; --ok:#0f9d7a; --run:#d98e04;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1829; --surface:#17233a; --ink:#e8eef9; --muted:#9bacc8; --line:#2a3a58; --accent:#6f9bff; --ok:#35c9a3; --run:#f2b73c}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+.brand{font:800 1.25rem var(--display);text-decoration:none;color:var(--ink)}
+nav a{margin-left:1.25rem;color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
+h1{font:800 clamp(2.4rem,6vw,4rem)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 1rem}
+.lead{color:var(--muted);max-width:34rem;margin:0 0 1.5rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:8px;font-weight:500;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+
+/* pipeline card */
+.pipe{background:var(--surface);border:2px solid var(--ink);border-radius:12px;padding:1.25rem;font-family:var(--mono);font-size:.9rem}
+.pipe h2{margin:0 0 1rem;font:500 .85rem var(--mono);color:var(--muted)}
+.stage{display:flex;align-items:center;gap:.8rem;padding:.65rem 0;border-top:1px solid var(--line)}
+.stage:first-of-type{border-top:0}
+.dot{width:1.3rem;height:1.3rem;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:.7rem;color:#fff}
+.stage .t{flex:1}
+.stage .s{color:var(--muted)}
+.stage.ok .dot{background:var(--ok);border-color:var(--ok)}
+.stage.ok .dot::after{content:"✓"}
+.stage.run .dot{border-color:var(--run);border-top-color:transparent;animation:spin 1s linear infinite}
+.stage.run .s{color:var(--run)}
+.stage.wait .s{opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pipe .stage{opacity:0}
+.pipe.go .stage{opacity:1;transition:opacity .4s}
+.pipe.go .stage:nth-of-type(2){transition-delay:.35s}
+.pipe.go .stage:nth-of-type(3){transition-delay:.7s}
+.pipe.go .stage:nth-of-type(4){transition-delay:1.05s}
+.pipe.go .stage:nth-of-type(5){transition-delay:1.4s}
+
+section{padding:3rem 0;border-top:2px solid var(--ink)}
+h2.sec{font:800 clamp(1.6rem,3.5vw,2.2rem) var(--display);margin:0 0 .5rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 2rem;max-width:38rem}
+
+/* projects */
+.projects{display:grid;gap:1.25rem}
+.proj{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
+.proj .meta{font:400 .85rem/1.5 var(--mono);color:var(--muted)}
+.proj .meta b{display:block;color:var(--ink);font-weight:500}
+.proj h3{font:700 1.4rem var(--display);margin:0 0 .4rem}
+.proj p{margin:.3rem 0 .8rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 .8rem;list-style:none}
+.tags li{font:400 .8rem var(--mono);border:1px solid var(--line);border-radius:999px;padding:.15rem .65rem;color:var(--muted)}
+
+/* skills */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.col{background:var(--surface);border-radius:10px;padding:1.25rem;border:1px solid var(--line)}
+.col h3{font:700 1.1rem var(--display);margin:0 0 .6rem}
+.col ul{margin:0;padding-left:1.1rem}
+.col li{margin:.2rem 0}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.about p{margin:0 0 1rem}
+.contact a.big{font:700 clamp(1.3rem,3vw,2rem) var(--display);word-break:break-word}
+.links{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+
+@media (max-width:820px){
+  .hero,.about{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .proj{grid-template-columns:1fr;gap:.75rem}
+  nav a{margin:0 1rem 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .pipe .stage{opacity:1}
+  .stage.run .dot{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Sawhan T</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>I’m Sawhan, and I’m learning to ship software the DevOps way.</h1>
+        <p class="lead">BCA graduate from Kerala, India. I build small projects that practise real workflows: Git branching, automated pipelines and scheduled jobs, with cloud engineering as my next step.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="pipe" id="pipe" aria-label="My learning pipeline: Git and GitHub done, GitHub Actions done, Python scraping done, cloud and Docker running, deploy queued">
+        <h2>pipeline: sawhan-career</h2>
+        <div class="stage ok"><span class="dot"></span><span class="t">Git &amp; GitHub</span><span class="s">passed</span></div>
+        <div class="stage ok"><span class="dot"></span><span class="t">GitHub Actions</span><span class="s">passed</span></div>
+        <div class="stage ok"><span class="dot"></span><span class="t">Python automation</span><span class="s">passed</span></div>
+        <div class="stage run"><span class="dot"></span><span class="t">Docker &amp; cloud</span><span class="s">running</span></div>
+        <div class="stage wait"><span class="dot"></span><span class="t">First DevOps role</span><span class="s">queued</span></div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2 class="sec">Projects</h2>
+      <p class="sub">Each one is on GitHub, so you can read the code and the commit history.</p>
+      <div class="projects">
+
+        <article class="proj">
+          <div class="meta"><b>Automation</b>Python, GitHub Actions</div>
+          <div>
+            <h3>Price scraper with a scheduled workflow</h3>
+            <p>Collects product prices from three fashion stores and compares them with a target store. A GitHub Actions workflow runs it on a schedule and writes the results to Google Sheets, with credentials kept in GitHub secrets.</p>
+            <ul class="tags"><li>Python</li><li>Scrapling</li><li>GitHub Actions</li><li>Google Sheets</li></ul>
+            <a href="https://github.com/sawhan-t/scrapling-automation">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="meta"><b>Version control</b>Git, GitHub, HTML</div>
+          <div>
+            <h3>DevShop</h3>
+            <p>A simple e-commerce site I built to practise a full Git workflow: branches, commits, pull requests, merging and fixing merge conflicts.</p>
+            <ul class="tags"><li>Git</li><li>GitHub</li><li>HTML</li><li>Pull requests</li></ul>
+            <a href="https://github.com/sawhan-t/devshop">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="meta"><b>Academic</b>Final-year project</div>
+          <div>
+            <h3>Car damage detection</h3>
+            <p>A BCA project that detects damage on cars from images. Add a sentence here about what you built and which part was yours.</p>
+            <ul class="tags"><li>Add your tools here</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="sec">Skills</h2>
+      <p class="sub">What I use now, and what I’m working on next.</p>
+      <div class="cols">
+        <div class="col"><h3>Using now</h3><ul><li>Git and GitHub</li><li>GitHub Actions</li><li>Python scripting</li><li>HTML</li><li>C programming basics</li></ul></div>
+        <div class="col"><h3>Learning</h3><ul><li>Linux command line</li><li>Docker</li><li>A major cloud platform</li><li>CI/CD pipelines</li></ul></div>
+        <div class="col"><h3>Next</h3><ul><li>Infrastructure as code</li><li>Monitoring and logs</li><li>Deploying this site on the cloud</li></ul></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="sec">About</h2>
+      <div class="about">
+        <div>
+          <p>I’m Sawhan T, also known as Suii. I finished my BCA in 2026 at PPTM Arts and Science College, Cherur (University of Calicut) and I live in Malappuram, Kerala.</p>
+          <p>I learn by building: every concept I study turns into a small repository I can show.</p>
+        </div>
+        <div>
+          <p>I’m looking for an entry-level DevOps, cloud or support-engineering role where I can keep learning on real systems.</p>
+          <p>I’m also planning to study a Master’s degree in Europe in the future.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="sec">Contact</h2>
+      <p class="sub">Email is the quickest way to reach me.</p>
+      <a class="big" href="mailto:you@example.com">you@example.com</a>
+      <div class="links">
+        <a href="https://github.com/sawhan-t">GitHub</a>
+        <a href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr">2026</span> Sawhan T. Built by hand with HTML and CSS.</footer>
+</div>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  requestAnimationFrame(function(){ document.getElementById("pipe").classList.add("go"); });
+</script>
+</body>
+</html>
